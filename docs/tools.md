@@ -61,7 +61,7 @@ When `difftastic` exists, Zish sets `GIT_EXTERNAL_DIFF=difft` unless the user al
 
 When `fzf` exists, Zish loads its Zsh integration for interactive terminal sessions. Newer `fzf` builds use `fzf --zsh`; older package layouts fall back to packaged completion and key-binding files when present.
 
-When `zoxide` exists, Zish initializes it with `--cmd cd`, making smart directory jumping the default `cd` behavior in managed interactive shells. Set `ZISH_ZOXIDE_CMD` before `config/tools.zsh` loads to use a different command name.
+When `zoxide` exists, Zish initializes it with `--cmd cd`, making smart directory jumping the default `cd` behavior in managed interactive shells. When `ZISH_ZOXIDE_CMD` is not `z`, Zish also defines `z` (with tab completion when `compdef` is available) and `zi` alongside `cd` and `cdi` unless those command names are already taken. Set `ZISH_ZOXIDE_CMD` before `config/tools.zsh` loads to use a different primary command name.
 
 When `atuin` exists, Zish loads `atuin init zsh` so Atuin can provide its history search and shell integration.
 

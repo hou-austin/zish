@@ -60,6 +60,8 @@ UNSUPPORTED_TOOLS=""
 FONT_ACTION=none
 FONT_NOTE=""
 FONT_INSTALL_LABEL=""
+FONT_REGISTER_ACTION=none
+FONT_REGISTER_NOTE=""
 FONT_READY=0
 FONT_DISPLAY_NAME="JetBrainsMono Nerd Font"
 FONT_CASK="font-jetbrains-mono-nerd-font"
@@ -179,6 +181,31 @@ end tell
 APPLESCRIPT
 }
 
+zish_register_macos_jetbrains_mono_fonts() {
+  set --
+  for font_file in "$HOME/Library/Fonts"/JetBrainsMono*NerdFont*.ttf "$HOME/Library/Fonts"/JetBrainsMono*NerdFont*.otf; do
+    if [ -f "$font_file" ]; then
+      set -- "$@" "$font_file"
+    fi
+  done
+
+  [ "$#" -gt 0 ] || return 0
+
+  if ! osascript -l JavaScript - "$@" >/dev/null 2>&1 <<'JXA'
+ObjC.import("CoreText");
+ObjC.import("Foundation");
+function run(argv) {
+  for (var i = 0; i < argv.length; i++) {
+    var url = $.NSURL.fileURLWithPath(argv[i]);
+    $.CTFontManagerRegisterFontsForURL(url, 2, null);
+  }
+}
+JXA
+  then
+    printf 'Warning: could not register %s with macOS CoreText.\n' "$FONT_DISPLAY_NAME" >&2
+  fi
+}
+
 case "$(uname -s)" in
   Darwin)
     if zish_macos_jetbrains_mono_installed; then
@@ -192,6 +219,10 @@ case "$(uname -s)" in
       FONT_READY=1
     else
       FONT_NOTE="install $FONT_DISPLAY_NAME manually and set it in your terminal"
+    fi
+    if [ "$FONT_READY" -eq 1 ] && command -v osascript >/dev/null 2>&1; then
+      FONT_REGISTER_ACTION=macos-coretext
+      FONT_REGISTER_NOTE="register $FONT_DISPLAY_NAME files with macOS CoreText"
     fi
     ;;
   Linux)
@@ -409,6 +440,9 @@ else
   printf '  font: %s\n' "$FONT_DISPLAY_NAME"
   printf '  font install: %s\n' "$FONT_INSTALL_LABEL"
 fi
+if [ "$FONT_REGISTER_ACTION" != none ]; then
+  printf '  font registration: %s\n' "$FONT_REGISTER_NOTE"
+fi
 printf '  terminal font: %s\n' "$TERMINAL_FONT_NOTE"
 
 if [ -n "$LOGIN_SHELL_NOTE" ]; then
@@ -504,6 +538,12 @@ case "$FONT_ACTION" in
     ;;
   linux-user)
     zish_install_jetbrains_mono_linux
+    ;;
+esac
+
+case "$FONT_REGISTER_ACTION" in
+  macos-coretext)
+    zish_register_macos_jetbrains_mono_fonts
     ;;
 esac
 

@@ -6,7 +6,7 @@ Terminal setup covers host UI settings that influence how the shell looks but ar
 
 The Blue Owl Starship theme targets `JetBrainsMono Nerd Font Mono` for Nerd Font prompt rendering. The installer attempts to install the JetBrainsMono Nerd Font automatically where that is safe:
 
-- macOS with Homebrew: `brew install --cask font-jetbrains-mono-nerd-font`
+- macOS with Homebrew: `brew install --cask font-jetbrains-mono-nerd-font`, followed by registering the JetBrainsMono Nerd Font files in `~/Library/Fonts` with macOS CoreText so terminal apps see them immediately without opening Font Book or rebooting.
 - Linux desktop shells: download JetBrainsMono from Nerd Fonts into the user font directory when `curl` and `unzip` are available.
 - WSL: report a host setup note, because Windows Terminal must use a font installed on Windows.
 

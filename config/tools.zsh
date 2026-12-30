@@ -70,6 +70,17 @@ if (( $+commands[zoxide] )) && [[ -z "${ZISH_DISABLE_ZOXIDE_INTEGRATION:-}" ]]; 
     print -u2 "zish: failed to initialize zoxide"
   else
     eval "$_zish_zoxide_init"
+    if [[ "$_zish_zoxide_cmd" != "z" ]] && (( $+functions[__zoxide_z] )); then
+      if ! (( $+commands[z] || $+functions[z] || $+aliases[z] )); then
+        function z() { __zoxide_z "$@"; }
+        if (( $+functions[compdef] && $+functions[__zoxide_z_complete] )); then
+          compdef __zoxide_z_complete z
+        fi
+      fi
+      if ! (( $+commands[zi] || $+functions[zi] || $+aliases[zi] )); then
+        function zi() { __zoxide_zi "$@"; }
+      fi
+    fi
   fi
   unset _zish_zoxide_cmd _zish_zoxide_init
 fi

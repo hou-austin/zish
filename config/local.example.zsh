@@ -34,7 +34,8 @@
 # export ZISH_DISABLE_ZOXIDE_INTEGRATION=1
 # export ZISH_DISABLE_ATUIN_INTEGRATION=1
 
-# Zoxide is initialized as the default cd replacement.
+# Zoxide is initialized as the default cd replacement (and also exposes z / zi
+# alongside cd / cdi when those names are not already taken).
 # Set this to another command name before tools load if you do not want cd wrapped.
 # export ZISH_ZOXIDE_CMD="z"
 
